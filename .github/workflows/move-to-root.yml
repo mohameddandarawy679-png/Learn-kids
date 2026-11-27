@@ -1,0 +1,21 @@
+name: Move to root
+on:
+  workflow_dispatch:
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files to root
+        run: |
+          shopt -s dotglob
+          mv learn_kids_v5/learn_kids/* .
+          rm -rf learn_kids_v5
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Move to root" || echo "nothing"
+          git push
