@@ -1,0 +1,25 @@
+name: Move to Root
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files to root
+        run: |
+          shopt -s dotglob
+          cp -r learn_kids_v5/learn_kids/* .
+          rm -rf learn_kids_v5
+          rm -f learn_kids_v5.zip
+          rm -f unzip.yml
+          ls -la
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Move project to root" || echo "No changes"
+          git push
