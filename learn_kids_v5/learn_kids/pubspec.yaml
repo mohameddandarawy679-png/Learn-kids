@@ -1,0 +1,15 @@
+name: learn_kids
+description: Learn Kids - تعليم الطفل (primary school helper)
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  http: ^1.2.2
+  image_picker: ^1.1.2
+  shared_preferences: ^2.3.2
+flutter:
+  uses-material-design: true
